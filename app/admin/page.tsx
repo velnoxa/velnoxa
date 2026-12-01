@@ -47,6 +47,13 @@ type AdminProduct = {
 type AdminTab = 'dashboard' | 'orders' | 'add-product' | 'inventory' | 'settings'
 
 export default function AdminPage() {
+  const [authChecking, setAuthChecking] = useState(true)
+  const [authenticated, setAuthenticated] = useState(false)
+  const [loginUser, setLoginUser] = useState('')
+  const [loginPass, setLoginPass] = useState('')
+  const [loginError, setLoginError] = useState('')
+  const [loggingIn, setLoggingIn] = useState(false)
+
   const [activeTab, setActiveTab] = useState<AdminTab>('orders')
   const [orderFilter, setOrderFilter] = useState<'all' | 'active' | 'delivered' | 'cancelled'>('all')
   const [products, setProducts] = useState<AdminProduct[]>([])
@@ -108,10 +115,55 @@ export default function AdminPage() {
   }
 
   useEffect(() => {
-    fetchProducts()
-    fetchOrders()
-    fetchSettings()
+    fetch('/api/admin/auth')
+      .then((r) => (r.ok ? r.json() : { authenticated: false }))
+      .then((data) => {
+        if (data?.authenticated) {
+          setAuthenticated(true)
+          fetchProducts()
+          fetchOrders()
+          fetchSettings()
+        }
+      })
+      .catch(() => {})
+      .finally(() => setAuthChecking(false))
   }, [])
+
+  const handleAdminLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoginError('')
+    setLoggingIn(true)
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: loginUser, password: loginPass }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setLoginError(data.error || 'Invalid username or password.')
+        return
+      }
+      setAuthenticated(true)
+      fetchProducts()
+      fetchOrders()
+      fetchSettings()
+    } catch {
+      setLoginError('Network error. Please try again.')
+    } finally {
+      setLoggingIn(false)
+    }
+  }
+
+  const handleAdminLogout = async () => {
+    await fetch('/api/admin/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'logout' }),
+    }).catch(() => {})
+    setAuthenticated(false)
+    setLoginPass('')
+  }
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -262,6 +314,78 @@ export default function AdminPage() {
     (o) => o.status !== 'Delivered' && o.status !== 'Cancelled',
   ).length
 
+  if (authChecking) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0b0b0b] text-sm text-gray-400">
+        Checking Admin Session...
+      </div>
+    )
+  }
+
+  if (!authenticated) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#0b0b0b] px-4 font-sans text-gray-200">
+        <div className="w-full max-w-md rounded-2xl border border-gray-800 bg-black p-6 shadow-2xl sm:p-8">
+          <div className="mb-6 flex items-center gap-3">
+            <img src="/icon.svg" alt="Velnoxa Logo" className="size-10 rounded-lg" />
+            <div>
+              <h1 className="text-xl font-bold text-white">
+                VELNOXA <span className="text-pink-600">ADMIN</span>
+              </h1>
+              <p className="text-xs text-gray-400">Velnoxa - Cake &amp; Decoration Hub</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-gray-400">Username</label>
+              <input
+                type="text"
+                required
+                value={loginUser}
+                onChange={(e) => setLoginUser(e.target.value)}
+                placeholder="Admin username"
+                className="w-full rounded-xl border border-gray-800 bg-gray-900 px-4 py-3 text-sm text-white outline-none focus:border-pink-600"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-medium text-gray-400">Password</label>
+              <input
+                type="password"
+                required
+                value={loginPass}
+                onChange={(e) => setLoginPass(e.target.value)}
+                placeholder="Admin password"
+                className="w-full rounded-xl border border-gray-800 bg-gray-900 px-4 py-3 text-sm text-white outline-none focus:border-pink-600"
+              />
+            </div>
+
+            {loginError && (
+              <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-2.5 text-xs font-medium text-red-400">
+                {loginError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className="w-full rounded-xl bg-pink-600 py-3 text-sm font-bold text-white transition hover:bg-pink-500 disabled:opacity-60"
+            >
+              {loggingIn ? 'Signing in...' : 'Sign In to Admin Hub'}
+            </button>
+
+            <Link
+              href="/"
+              className="block pt-2 text-center text-xs text-gray-400 hover:text-white"
+            >
+              ← Back to Store
+            </Link>
+          </form>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex min-h-screen bg-[#0b0b0b] font-sans text-gray-200">
       <aside className="hidden w-64 flex-col border-r border-gray-800 bg-black md:flex">
@@ -330,6 +454,12 @@ export default function AdminPage() {
               className="flex items-center gap-1.5 rounded-lg border border-gray-700 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-pink-500"
             >
               <RefreshCw size={13} /> Refresh
+            </button>
+            <button
+              onClick={handleAdminLogout}
+              className="rounded-lg border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-400 hover:bg-red-500/10"
+            >
+              Logout
             </button>
             <Link href="/" className="text-xs font-semibold text-pink-500 md:hidden">
               Store

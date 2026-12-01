@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isAdminAuthenticated } from '@/lib/admin-auth'
 import { updateOrder, type OrderStatus } from '@/lib/server-store'
 
 const ALLOWED_STATUSES: OrderStatus[] = [
@@ -13,6 +14,10 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   try {
     const { id } = await context.params
     const body = await request.json()

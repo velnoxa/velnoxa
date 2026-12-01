@@ -26,7 +26,7 @@ const columns = [
       { label: '0–3 km Free (Min ₹199)', href: '/checkout' },
       { label: '3–10 km Slab Delivery', href: '/checkout' },
       { label: '50% Advance / Full Pay', href: '/checkout' },
-      { label: 'Admin Hub', href: '/admin' },
+      { label: 'Track Orders', href: '/orders' },
     ],
   },
   {
