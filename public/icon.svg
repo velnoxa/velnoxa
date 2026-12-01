@@ -1,26 +1,45 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @media (prefers-color-scheme: light) {
-      .background { fill: black; }
-      .foreground { fill: white; }
-    }
-    @media (prefers-color-scheme: dark) {
-      .background { fill: white; }
-      .foreground { fill: black; }
-    }
-  </style>
-  <g clip-path="url(#clip0_7960_43945)">
-    <rect class="background" width="180" height="180" rx="37" />
-    <g style="transform: scale(95%); transform-origin: center">
-      <path class="foreground"
-        d="M101.141 53H136.632C151.023 53 162.689 64.6662 162.689 79.0573V112.904H148.112V79.0573C148.112 78.7105 148.098 78.3662 148.072 78.0251L112.581 112.898C112.701 112.902 112.821 112.904 112.941 112.904H148.112V126.672H112.941C98.5504 126.672 86.5638 114.891 86.5638 100.5V66.7434H101.141V100.5C101.141 101.15 101.191 101.792 101.289 102.422L137.56 66.7816C137.255 66.7563 136.945 66.7434 136.632 66.7434H101.141V53Z" />
-      <path class="foreground"
-        d="M65.2926 124.136L14 66.7372H34.6355L64.7495 100.436V66.7372H80.1365V118.47C80.1365 126.278 70.4953 129.958 65.2926 124.136Z" />
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <clipPath id="clip0_7960_43945">
-      <rect width="180" height="180" fill="white" />
-    </clipPath>
+    <linearGradient id="velnoxaBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D131C" />
+      <stop offset="52%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#E11D48" />
+    </linearGradient>
+    <linearGradient id="velnoxaGold" x1="160" y1="90" x2="360" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="velnoxaV" x1="130" y1="130" x2="380" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E6" />
+    </linearGradient>
   </defs>
+
+  <!-- App Icon Rounded Background -->
+  <rect width="512" height="512" rx="116" fill="url(#velnoxaBg)" />
+
+  <!-- Subtle Inner Border Ring -->
+  <rect x="18" y="18" width="476" height="476" rx="102" stroke="url(#velnoxaGold)" stroke-opacity="0.35" stroke-width="4" />
+
+  <!-- Decorative Celebration Sparkle above V -->
+  <path
+    d="M256 76L266 102L292 112L266 122L256 148L246 122L220 112L246 102L256 76Z"
+    fill="url(#velnoxaGold)"
+  />
+  <circle cx="176" cy="112" r="8" fill="#FDE68A" opacity="0.85" />
+  <circle cx="336" cy="112" r="8" fill="#FDE68A" opacity="0.85" />
+
+  <!-- Bold Stylized V Monogram -->
+  <path
+    d="M126 154H194L256 322L318 154H386L288 398H224L126 154Z"
+    fill="url(#velnoxaV)"
+  />
+
+  <!-- Golden Ribbon Accent Slash -->
+  <path
+    d="M224 398H288L310 344C280 356 232 356 202 344L224 398Z"
+    fill="url(#velnoxaGold)"
+    opacity="0.92"
+  />
 </svg>

@@ -46,9 +46,11 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 md:grid-cols-5">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-              V
-            </span>
+            <img
+              src="/icon.svg"
+              alt="Velnoxa V Logo"
+              className="size-9 rounded-lg shadow-sm"
+            />
             <div>
               <span className="block text-xl font-extrabold leading-tight text-foreground">
                 Velnoxa

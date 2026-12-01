@@ -69,9 +69,11 @@ export function SiteHeader() {
         </button>
 
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground shadow-sm">
-            V
-          </span>
+          <img
+            src="/icon.svg"
+            alt="Velnoxa V Logo"
+            className="size-9 rounded-lg shadow-sm"
+          />
           <span className="flex flex-col leading-tight">
             <span className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
               Velnoxa
