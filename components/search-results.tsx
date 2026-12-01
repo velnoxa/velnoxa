@@ -4,39 +4,41 @@ import { useSearchParams } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { Search as SearchIcon } from 'lucide-react'
 import { ProductCard } from '@/components/product-card'
-import { categories, products } from '@/lib/data'
+import { useStore } from '@/components/store-provider'
+import { categories, normalizeCategorySlug } from '@/lib/data'
 
 type SortKey = 'relevance' | 'price-low' | 'price-high' | 'rating'
 
 export function SearchResults() {
   const params = useSearchParams()
   const q = params.get('q') ?? ''
+  const { allProducts } = useStore()
 
   const [activeCat, setActiveCat] = useState<string>('all')
   const [sort, setSort] = useState<SortKey>('relevance')
 
   const results = useMemo(() => {
-    let list = products.filter((p) => {
-      const matchQ =
-        !q ||
-        p.name.toLowerCase().includes(q.toLowerCase()) ||
-        p.brand.toLowerCase().includes(q.toLowerCase()) ||
-        p.category.toLowerCase().includes(q.toLowerCase())
-      const matchCat = activeCat === 'all' || p.category === activeCat
+    const query = q.trim().toLowerCase()
+    let list = allProducts.filter((p: any) => {
+      const title = (p.name || p.title || '').toLowerCase()
+      const brand = (p.brand || '').toLowerCase()
+      const cat = (p.category || '').toLowerCase()
+      const matchQ = !query || title.includes(query) || brand.includes(query) || cat.includes(query)
+      const matchCat = activeCat === 'all' || normalizeCategorySlug(p.category) === activeCat
       return matchQ && matchCat
     })
 
     if (sort === 'price-low') list = [...list].sort((a, b) => a.price - b.price)
     if (sort === 'price-high') list = [...list].sort((a, b) => b.price - a.price)
-    if (sort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating)
+    if (sort === 'rating') list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0))
     return list
-  }, [q, activeCat, sort])
+  }, [allProducts, q, activeCat, sort])
 
   return (
     <div>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-foreground">
+          <h1 className="flex items-center gap-2 text-xl font-bold text-foreground sm:text-2xl">
             <SearchIcon className="size-6 text-primary" />
             {q ? `Results for "${q}"` : 'All Products'}
           </h1>

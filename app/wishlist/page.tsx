@@ -6,11 +6,10 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { ProductCard } from '@/components/product-card'
 import { useStore } from '@/components/store-provider'
-import { getProduct } from '@/lib/data'
 
 export default function WishlistPage() {
-  const { wishlist } = useStore()
-  const items = wishlist.map((id) => getProduct(id)!).filter(Boolean)
+  const { wishlist, findProduct } = useStore()
+  const items = wishlist.map((id) => findProduct(id)!).filter(Boolean)
 
   return (
     <div className="min-h-screen bg-background">
@@ -21,7 +20,7 @@ export default function WishlistPage() {
         </h1>
 
         {items.length === 0 ? (
-          <div className="flex flex-col items-center rounded-2xl border border-border bg-card p-16 text-center">
+          <div className="flex flex-col items-center rounded-2xl border border-border bg-card p-12 text-center sm:p-16">
             <Heart className="size-14 text-muted-foreground" />
             <p className="mt-4 text-lg font-semibold text-foreground">Your wishlist is empty</p>
             <p className="mt-1 text-sm text-muted-foreground">

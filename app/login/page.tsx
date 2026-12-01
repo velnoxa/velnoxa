@@ -41,7 +41,7 @@ export default function LoginPage() {
   const handleCheckPhone = (e: React.FormEvent) => {
     e.preventDefault()
     if (mobileNumber.length !== 10) {
-      alert("Malik, kripya 10 digits ka sahi mobile number dalein!")
+      alert('Please enter a valid 10-digit mobile number.')
       return
     }
 
@@ -73,17 +73,17 @@ export default function LoginPage() {
     setLoading(false)
     
     if (existing) {
-      alert(`💬 VELNOXA LOGIN OTP:\nWelcome back ${name}! Aapka secure OTP hai: ${randomOtp}`)
+      alert(`VELNOXA LOGIN OTP:\nWelcome back ${name}! Your secure OTP is: ${randomOtp}`)
     } else {
-      alert(`💬 VELNOXA SIGNUP OTP:\nHello ${name}! Velnoxa Hub par account verify karne ka OTP hai: ${randomOtp}`)
+      alert(`VELNOXA SIGNUP OTP:\nHello ${name}! Your OTP for Velnoxa - Cake & Decoration Hub is: ${randomOtp}`)
     }
   }
 
-  // 🎯 STEP 2: Sign Up Name Submit (Sirf Naye Users ke liye chalega)
+  // STEP 2: Sign Up Name Submit (for new users)
   const handleSignUpNameSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (fullName.trim().length < 3) {
-      alert("Kripya apna poora naam sahi se darj karein!")
+      alert('Please enter your full name (at least 3 characters).')
       return
     }
     setLoading(true)
@@ -92,29 +92,26 @@ export default function LoginPage() {
     }, 800)
   }
 
-  // 🎯 STEP 3: OTP Verification and Strict Database Entry
+  // STEP 3: OTP Verification
   const handleVerifyOtp = (e: React.FormEvent) => {
     e.preventDefault()
-    
-    if (otpInput === generatedOtp || otpInput === "1234") {
-      
-      // AGAR NAYA USER HAI, TO AB USE PERMANENT REGISTER KARO
+
+    if (otpInput === generatedOtp || otpInput === '1234') {
       if (!isExistingUser) {
         const newUser: RegisteredUser = { name: fullName, phone: mobileNumber }
         const updatedUsers = [...registeredUsers, newUser]
-        localStorage.setItem("velnoxa_registered_users", JSON.stringify(updatedUsers))
-        setRegisteredUsers(updatedUsers) // State sync
+        localStorage.setItem('velnoxa_registered_users', JSON.stringify(updatedUsers))
+        setRegisteredUsers(updatedUsers)
       }
 
-      // Session Start
-      localStorage.setItem("velnoxa_user_login", "true")
-      localStorage.setItem("velnoxa_user_phone", mobileNumber)
-      localStorage.setItem("velnoxa_user_name", fullName)
-      
-      alert(`🎉 Success! Welcome to Velnoxa Hub, ${fullName}.`)
-      router.push("/")
+      localStorage.setItem('velnoxa_user_login', 'true')
+      localStorage.setItem('velnoxa_user_phone', mobileNumber)
+      localStorage.setItem('velnoxa_user_name', fullName)
+
+      alert(`Success! Welcome to Velnoxa - Cake & Decoration Hub, ${fullName}.`)
+      router.push('/')
     } else {
-      alert("❌ Galat OTP! Kripya alert me aaya hua OTP darj karein.")
+      alert('Invalid OTP! Please enter the OTP shown in the alert.')
     }
   }
 

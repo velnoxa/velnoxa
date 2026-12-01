@@ -17,179 +17,344 @@ export type Product = {
   image: string
   badge?: string
   description: string
+  stock?: number
 }
 
 export const categories: Category[] = [
-  { slug: 'electronics', name: 'Electronics', icon: 'Smartphone', blurb: 'Phones, laptops & gadgets' },
-  { slug: 'fashion', name: 'Fashion', icon: 'Shirt', blurb: 'Trending styles for all' },
-  { slug: 'home', name: 'Home & Living', icon: 'Sofa', blurb: 'Furniture & decor' },
-  { slug: 'beauty', name: 'Beauty', icon: 'Sparkles', blurb: 'Makeup & skincare' },
-  { slug: 'appliances', name: 'Appliances', icon: 'WashingMachine', blurb: 'Kitchen & home appliances' },
-  { slug: 'audio', name: 'Audio', icon: 'Headphones', blurb: 'Headphones & speakers' },
-  { slug: 'gaming', name: 'Gaming', icon: 'Gamepad2', blurb: 'Consoles & accessories' },
-  { slug: 'watches', name: 'Watches', icon: 'Watch', blurb: 'Smart & analog watches' },
-  { slug: 'cameras', name: 'Cameras', icon: 'Camera', blurb: 'Capture every moment' },
-  { slug: 'sports', name: 'Sports', icon: 'Dumbbell', blurb: 'Fitness & outdoors' },
-  { slug: 'bags', name: 'Bags', icon: 'Backpack', blurb: 'Backpacks & luggage' },
-  { slug: 'grocery', name: 'Grocery', icon: 'ShoppingBasket', blurb: 'Daily essentials' },
+  {
+    slug: 'cakes',
+    name: 'Cakes',
+    icon: 'Cake',
+    blurb: 'Fresh celebration & designer cakes',
+  },
+  {
+    slug: 'biscuits',
+    name: 'Biscuits',
+    icon: 'Cookie',
+    blurb: 'Crispy butter, jeera & bakery cookies',
+  },
+  {
+    slug: 'namkeen',
+    name: 'Namkeen',
+    icon: 'Flame',
+    blurb: 'Crunchy bhujia, mixtures & snacks',
+  },
+  {
+    slug: 'chocolate',
+    name: 'Chocolate',
+    icon: 'Candy',
+    blurb: 'Truffles, dark bars & gift hampers',
+  },
+  {
+    slug: 'decoration',
+    name: 'Decoration Items',
+    icon: 'PartyPopper',
+    blurb: 'Balloons, candles, banners & toppers',
+  },
 ]
 
 export const products: Product[] = [
+  // CAKES
   {
-    id: 'p1',
-    name: 'Velnoxa Pulse Wireless Headphones',
-    brand: 'Velnoxa',
-    category: 'audio',
-    price: 4999,
-    mrp: 9999,
-    rating: 4.6,
-    reviews: 2841,
-    image: '/products/headphones.png',
+    id: 'cake-1',
+    name: 'Belgian Dark Chocolate Truffle Cake (500g)',
+    brand: 'Velnoxa Bakery',
+    category: 'cakes',
+    price: 599,
+    mrp: 749,
+    rating: 4.9,
+    reviews: 1240,
+    image: '/products/cake-truffle.svg',
     badge: 'Bestseller',
+    stock: 25,
     description:
-      'Immersive active noise cancellation, 40-hour battery life, and plush memory-foam earcups for all-day comfort.',
+      'Rich 54% dark Belgian chocolate ganache layered over soft cocoa sponge with hand-curled chocolate garnish. 100% eggless option available.',
   },
   {
-    id: 'p2',
-    name: 'Nexus 5G Smartphone (256GB)',
-    brand: 'Nexus',
-    category: 'electronics',
-    price: 32999,
-    mrp: 44999,
-    rating: 4.5,
-    reviews: 5120,
-    image: '/products/smartphone.png',
-    badge: 'Deal of the Day',
-    description:
-      'A stunning 6.7" AMOLED display, triple 108MP camera system, and blazing-fast 5G performance.',
-  },
-  {
-    id: 'p3',
-    name: 'ProBook Ultra 14 Laptop',
-    brand: 'ProBook',
-    category: 'electronics',
-    price: 68999,
-    mrp: 89999,
-    rating: 4.7,
-    reviews: 1290,
-    image: '/products/laptop.png',
-    description:
-      'Featherlight aluminium body, 16GB RAM, 512GB SSD and a 14" retina-class display for work and play.',
-  },
-  {
-    id: 'p4',
-    name: 'StreetRun Air Sneakers',
-    brand: 'StreetRun',
-    category: 'fashion',
-    price: 2499,
-    mrp: 4999,
-    rating: 4.3,
-    reviews: 3410,
-    image: '/products/sneakers.png',
-    badge: 'Trending',
-    description:
-      'Breathable knit upper with responsive cushioning — engineered for the street and the gym alike.',
-  },
-  {
-    id: 'p5',
-    name: 'Velnoxa FitWatch Pro',
-    brand: 'Velnoxa',
-    category: 'watches',
-    price: 6999,
-    mrp: 12999,
-    rating: 4.4,
-    reviews: 1870,
-    image: '/products/watch.png',
-    description:
-      'AMOLED always-on display, SpO2 & heart-rate tracking, 100+ sport modes and 10-day battery.',
-  },
-  {
-    id: 'p6',
-    name: 'Everyday Cotton Crew Tee',
-    brand: 'Urban Loom',
-    category: 'fashion',
-    price: 799,
-    mrp: 1499,
-    rating: 4.2,
-    reviews: 6240,
-    image: '/products/tshirt.png',
-    description: 'Premium combed-cotton tee with a relaxed fit and a soft, breathable finish.',
-  },
-  {
-    id: 'p7',
-    name: 'Cloud Comfort 3-Seater Sofa',
-    brand: 'HomeNest',
-    category: 'home',
-    price: 24999,
-    mrp: 39999,
-    rating: 4.5,
-    reviews: 640,
-    image: '/products/sofa.png',
-    badge: 'Top Rated',
-    description: 'Deep-seated 3-seater with high-resilience foam and a stain-resistant fabric finish.',
-  },
-  {
-    id: 'p8',
-    name: 'Velvet Matte Lipstick Set',
-    brand: 'Blush Co.',
-    category: 'beauty',
-    price: 1299,
-    mrp: 2499,
-    rating: 4.6,
-    reviews: 4120,
-    image: '/products/lipstick.png',
-    badge: 'Bestseller',
-    description: 'A curated set of 6 long-wear matte shades, cruelty-free and enriched with vitamin E.',
-  },
-  {
-    id: 'p9',
-    name: 'TurboBlend Pro Mixer Grinder',
-    brand: 'KitchenX',
-    category: 'appliances',
-    price: 3499,
-    mrp: 5999,
-    rating: 4.3,
-    reviews: 980,
-    image: '/products/blender.png',
-    description: '1000W copper motor with 3 stainless-steel jars for effortless blending and grinding.',
-  },
-  {
-    id: 'p10',
-    name: 'Voyager 30L Travel Backpack',
-    brand: 'Voyager',
-    category: 'bags',
-    price: 1999,
-    mrp: 3999,
-    rating: 4.5,
-    reviews: 2210,
-    image: '/products/backpack.png',
-    description: 'Water-resistant 30L pack with a padded laptop sleeve and USB charging port.',
-  },
-  {
-    id: 'p11',
-    name: 'OptiShot 4K Mirrorless Camera',
-    brand: 'OptiShot',
-    category: 'cameras',
-    price: 54999,
-    mrp: 74999,
-    rating: 4.7,
-    reviews: 520,
-    image: '/products/camera.png',
-    badge: 'Premium',
-    description: '24MP sensor, 4K/60fps video and in-body stabilisation in a compact travel-ready body.',
-  },
-  {
-    id: 'p12',
-    name: 'NovaPlay Gaming Console',
-    brand: 'NovaPlay',
-    category: 'gaming',
-    price: 39999,
-    mrp: 49999,
+    id: 'cake-2',
+    name: 'Royal Red Velvet Cream Cheese Cake (500g)',
+    brand: 'Velnoxa Bakery',
+    category: 'cakes',
+    price: 649,
+    mrp: 799,
     rating: 4.8,
-    reviews: 3300,
-    image: '/products/console.png',
-    badge: 'Hot',
-    description: 'Next-gen 4K gaming with ultra-fast SSD load times and a haptic-feedback controller.',
+    reviews: 890,
+    image: '/products/cake-red-velvet.svg',
+    badge: 'Eggless',
+    stock: 18,
+    description:
+      'Velvety crimson sponge finished with smooth Madagascar vanilla cream cheese frosting — perfect for birthdays & anniversaries.',
+  },
+  {
+    id: 'cake-3',
+    name: 'Fresh Pineapple Whipped Cream Cake (500g)',
+    brand: 'Velnoxa Bakery',
+    category: 'cakes',
+    price: 499,
+    mrp: 599,
+    rating: 4.7,
+    reviews: 1030,
+    image: '/products/cake-pineapple.svg',
+    stock: 30,
+    description:
+      'Light vanilla sponge soaked with tropical pineapple crush and topped with airy whipped cream & glazed cherries.',
+  },
+  {
+    id: 'cake-4',
+    name: 'Pastel Unicorn Theme Party Cake (1kg)',
+    brand: 'Velnoxa Studio',
+    category: 'cakes',
+    price: 1199,
+    mrp: 1499,
+    rating: 4.9,
+    reviews: 540,
+    image: '/products/cake-unicorn.svg',
+    badge: 'Kids Favorite',
+    stock: 12,
+    description:
+      'Hand-piped rainbow buttercream rosettes with golden horn & ears — crafted fresh for grand birthday celebrations.',
+  },
+
+  // BISCUITS
+  {
+    id: 'biscuit-1',
+    name: 'Royal Danish Butter Cookies Tin (400g)',
+    brand: 'Velnoxa Bakehouse',
+    category: 'biscuits',
+    price: 299,
+    mrp: 399,
+    rating: 4.8,
+    reviews: 760,
+    image: '/products/biscuit-butter.svg',
+    badge: 'Bestseller',
+    stock: 45,
+    description:
+      'Melt-in-the-mouth pure butter swirl cookies baked to golden perfection and packed in a keepsake gift tin.',
+  },
+  {
+    id: 'biscuit-2',
+    name: 'Roasted Jeera & Ajwain Bakery Biscuits (350g)',
+    brand: 'Velnoxa Bakehouse',
+    category: 'biscuits',
+    price: 179,
+    mrp: 229,
+    rating: 4.6,
+    reviews: 920,
+    image: '/products/biscuit-jeera.svg',
+    stock: 60,
+    description:
+      'Crisp, savory tea-time biscuits infused with roasted cumin seeds and subtle flaky salt.',
+  },
+  {
+    id: 'biscuit-3',
+    name: 'Double Choco-Chip Crunch Cookies (250g)',
+    brand: 'Velnoxa Bakehouse',
+    category: 'biscuits',
+    price: 219,
+    mrp: 279,
+    rating: 4.7,
+    reviews: 680,
+    image: '/products/biscuit-choco-chip.svg',
+    badge: 'Trending',
+    stock: 40,
+    description:
+      'Loaded with dark and milk chocolate chunks inside a crisp, buttery brown-sugar cookie base.',
+  },
+  {
+    id: 'biscuit-4',
+    name: 'Honey Almond & Oats Biscotti (300g)',
+    brand: 'Velnoxa Bakehouse',
+    category: 'biscuits',
+    price: 259,
+    mrp: 329,
+    rating: 4.5,
+    reviews: 410,
+    image: '/products/biscuit-almond.svg',
+    stock: 35,
+    description:
+      'Twice-baked crunchy almond and rolled-oats biscotti lightly sweetened with wildflower honey.',
+  },
+
+  // NAMKEEN
+  {
+    id: 'namkeen-1',
+    name: 'Bikaneri Crispy Sev Bhujia (400g)',
+    brand: 'Velnoxa Snacks',
+    category: 'namkeen',
+    price: 149,
+    mrp: 199,
+    rating: 4.8,
+    reviews: 1580,
+    image: '/products/namkeen-bhujia.svg',
+    badge: 'Bestseller',
+    stock: 80,
+    description:
+      'Authentic spicy moth-bean & gram-flour bhujia with traditional aromatic spices — ideal for parties and evening chai.',
+  },
+  {
+    id: 'namkeen-2',
+    name: 'Royal Kaju Badam Navratan Mixture (400g)',
+    brand: 'Velnoxa Snacks',
+    category: 'namkeen',
+    price: 249,
+    mrp: 319,
+    rating: 4.7,
+    reviews: 840,
+    image: '/products/namkeen-kaju-mix.svg',
+    badge: 'Top Rated',
+    stock: 50,
+    description:
+      'Rich festive mixture packed with roasted cashews, almonds, crisp sev, boondi, and tangy spices.',
+  },
+  {
+    id: 'namkeen-3',
+    name: 'Masala Butter Chakli & Mathri Pack (350g)',
+    brand: 'Velnoxa Snacks',
+    category: 'namkeen',
+    price: 189,
+    mrp: 240,
+    rating: 4.6,
+    reviews: 510,
+    image: '/products/namkeen-chakli.svg',
+    stock: 40,
+    description:
+      'Spiral crunchy butter chakli paired with flaky ajwain mathri — fresh batch made daily.',
+  },
+  {
+    id: 'namkeen-4',
+    name: 'Classic Salted Moong Dal Crunch (400g)',
+    brand: 'Velnoxa Snacks',
+    category: 'namkeen',
+    price: 159,
+    mrp: 199,
+    rating: 4.5,
+    reviews: 730,
+    image: '/products/namkeen-moong-dal.svg',
+    stock: 65,
+    description:
+      'Light, golden-fried split moong dal lightly seasoned with rock salt for guilt-free munching.',
+  },
+
+  // CHOCOLATE
+  {
+    id: 'choc-1',
+    name: 'Assorted Belgian Praline Truffle Box (16 pcs)',
+    brand: 'Velnoxa Chocolatier',
+    category: 'chocolate',
+    price: 549,
+    mrp: 699,
+    rating: 4.9,
+    reviews: 950,
+    image: '/products/choc-truffle-box.svg',
+    badge: 'Gift Pick',
+    stock: 30,
+    description:
+      'Sixteen handcrafted chocolate truffles in hazelnut, dark ganache, salted caramel, and roasted almond flavors.',
+  },
+  {
+    id: 'choc-2',
+    name: '70% Dark Roasted Almond Chocolate Bar (150g)',
+    brand: 'Velnoxa Chocolatier',
+    category: 'chocolate',
+    price: 229,
+    mrp: 299,
+    rating: 4.7,
+    reviews: 620,
+    image: '/products/choc-dark-bar.svg',
+    stock: 55,
+    description:
+      'Single-origin 70% dark cocoa bar studded with whole caramelized California almonds.',
+  },
+  {
+    id: 'choc-3',
+    name: 'Golden Hazelnut Wafer Chocolate Balls (12 pcs)',
+    brand: 'Velnoxa Chocolatier',
+    category: 'chocolate',
+    price: 399,
+    mrp: 499,
+    rating: 4.8,
+    reviews: 1120,
+    image: '/products/choc-hazelnut.svg',
+    badge: 'Bestseller',
+    stock: 42,
+    description:
+      'Crisp hazelnut wafer spheres filled with velvety gianduja cream and coated in milk chocolate & crushed nuts.',
+  },
+  {
+    id: 'choc-4',
+    name: 'Luxury Celebration Chocolate Gift Hamper',
+    brand: 'Velnoxa Chocolatier',
+    category: 'chocolate',
+    price: 899,
+    mrp: 1199,
+    rating: 4.9,
+    reviews: 470,
+    image: '/products/choc-hamper.svg',
+    badge: 'Deal of the Day',
+    stock: 20,
+    description:
+      'Ribbon-tied festive hamper with dark bars, praline truffles, and chocolate-coated almonds.',
+  },
+
+  // DECORATION ITEMS
+  {
+    id: 'decor-1',
+    name: 'Rose Gold & Ivory Balloon Arch Kit (75 pcs)',
+    brand: 'Velnoxa Decor',
+    category: 'decoration',
+    price: 399,
+    mrp: 599,
+    rating: 4.8,
+    reviews: 1340,
+    image: '/products/decor-balloon-arch.svg',
+    badge: 'Bestseller',
+    stock: 70,
+    description:
+      'Complete DIY balloon garland kit with metallic rose gold, pearl white & confetti balloons plus arch strip and glue dots.',
+  },
+  {
+    id: 'decor-2',
+    name: 'Metallic Gold "HAPPY BIRTHDAY" Foil Banner + Stars',
+    brand: 'Velnoxa Decor',
+    category: 'decoration',
+    price: 249,
+    mrp: 349,
+    rating: 4.7,
+    reviews: 880,
+    image: '/products/decor-foil-banner.svg',
+    stock: 90,
+    description:
+      '16-inch self-sealing gold mylar foil letter balloons with 4 star balloons, curling ribbon, and inflation straw.',
+  },
+  {
+    id: 'decor-3',
+    name: 'Smokeless Golden Sparkler & Spiral Candles (Pack of 8)',
+    brand: 'Velnoxa Decor',
+    category: 'decoration',
+    price: 149,
+    mrp: 199,
+    rating: 4.7,
+    reviews: 1050,
+    image: '/products/decor-sparkler.svg',
+    badge: 'Party Must-Have',
+    stock: 120,
+    description:
+      'Low-smoke golden fountain sparkler paired with tall metallic spiral candles for an unforgettable cake cutting.',
+  },
+  {
+    id: 'decor-4',
+    name: 'Confetti Party Poppers & Gold Cake Topper Combo',
+    brand: 'Velnoxa Decor',
+    category: 'decoration',
+    price: 299,
+    mrp: 449,
+    rating: 4.8,
+    reviews: 640,
+    image: '/products/decor-popper-props.svg',
+    badge: 'Combo Deal',
+    stock: 55,
+    description:
+      '2 metallic confetti cannons + mirror gold Happy Birthday acrylic cake topper + 12 photo booth props.',
   },
 ]
 
@@ -198,13 +363,25 @@ export function formatPrice(value: number) {
 }
 
 export function discountPercent(price: number, mrp: number) {
+  if (!mrp || mrp <= price) return 0
   return Math.round(((mrp - price) / mrp) * 100)
+}
+
+export function normalizeCategorySlug(cat: string) {
+  const clean = (cat || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+  if (clean.includes('cake')) return 'cakes'
+  if (clean.includes('biscuit') || clean.includes('cookie')) return 'biscuits'
+  if (clean.includes('namkeen') || clean.includes('snack')) return 'namkeen'
+  if (clean.includes('choc')) return 'chocolate'
+  if (clean.includes('decor') || clean.includes('party') || clean.includes('balloon')) return 'decoration'
+  return clean
 }
 
 export function getProduct(id: string) {
   return products.find((p) => p.id === id)
 }
 
-export function getProductsByCategory(slug: string) {
-  return products.filter((p) => p.category === slug)
+export function getProductsByCategory(slug: string, list: Product[] = products) {
+  const target = normalizeCategorySlug(slug)
+  return list.filter((p) => normalizeCategorySlug(p.category) === target)
 }

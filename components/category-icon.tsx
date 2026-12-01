@@ -1,34 +1,21 @@
 'use client'
 
 import {
-  Smartphone,
-  Shirt,
-  Sofa,
-  Sparkles,
-  WashingMachine,
-  Headphones,
-  Gamepad2,
-  Watch,
-  Camera,
-  Dumbbell,
-  Backpack,
+  Cake,
+  Cookie,
+  Flame,
+  Candy,
+  PartyPopper,
   ShoppingBasket,
   type LucideIcon,
 } from 'lucide-react'
 
 const map: Record<string, LucideIcon> = {
-  Smartphone,
-  Shirt,
-  Sofa,
-  Sparkles,
-  WashingMachine,
-  Headphones,
-  Gamepad2,
-  Watch,
-  Camera,
-  Dumbbell,
-  Backpack,
-  ShoppingBasket,
+  Cake,
+  Cookie,
+  Flame,
+  Candy,
+  PartyPopper,
 }
 
 export function CategoryIcon({ name, className }: { name: string; className?: string }) {
