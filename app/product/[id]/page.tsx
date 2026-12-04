@@ -37,6 +37,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const [loading, setLoading] = useState(true)
   const [qty, setQty] = useState(1)
   const [selectedWeight, setSelectedWeight] = useState(CAKE_WEIGHTS[0])
+  const [selectedTaste, setSelectedTaste] = useState('')
   const [eggless, setEggless] = useState(true)
   const [cakeMessage, setCakeMessage] = useState('')
 
@@ -67,6 +68,13 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       }
 
       setProduct(found)
+      if (found) {
+        const tasteList =
+          Array.isArray(found.flavors) && found.flavors.length > 0
+            ? found.flavors
+            : ['Chocolaty', 'Creamy & Velvet', 'Fruity & Classic']
+        setSelectedTaste(tasteList[0])
+      }
       setLoading(false)
     }
 
@@ -110,6 +118,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const wished = isWishlisted(product.id)
   const title = product.name || product.title || 'Velnoxa Product'
   const isCake = normalizeCategorySlug(product.category) === 'cakes'
+  const tasteOptions: string[] =
+    Array.isArray(product.flavors) && product.flavors.length > 0
+      ? product.flavors
+      : ['Chocolaty', 'Creamy & Velvet', 'Fruity & Classic']
+  const activeTaste = selectedTaste || tasteOptions[0]
   const basePrice = Number(product.price) || 0
   const baseMrp = Number(product.originalPrice || product.mrp || basePrice)
   const unitPrice = isCake ? Math.round(basePrice * selectedWeight.multiplier) : basePrice
@@ -117,7 +130,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const rating = product.rating || 4.8
   const stockCount = product.stock ?? 20
   const variantLabel = isCake
-    ? `${selectedWeight.label} · ${eggless ? '100% Eggless' : 'Classic (With Egg)'}`
+    ? `${selectedWeight.label} · ${activeTaste} · ${eggless ? '100% Eggless' : 'Classic (With Egg)'}`
     : undefined
 
   const handleAddToCart = () => {
@@ -226,6 +239,29 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                         )}
                       >
                         {w.label} ({formatPrice(Math.round(basePrice * w.multiplier))})
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                    Choose Taste / Flavor
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {tasteOptions.map((taste) => (
+                      <button
+                        key={taste}
+                        type="button"
+                        onClick={() => setSelectedTaste(taste)}
+                        className={cn(
+                          'rounded-full border px-3.5 py-1.5 text-xs font-bold transition',
+                          activeTaste === taste
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-border bg-background text-foreground hover:border-primary',
+                        )}
+                      >
+                        {taste}
                       </button>
                     ))}
                   </div>

@@ -6,19 +6,38 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { ProductCard } from '@/components/product-card'
 import { CategoryIcon } from '@/components/category-icon'
-import { categories, getProductsByCategory, products as defaultProducts } from '@/lib/data'
+import {
+  CAKE_TASTES,
+  categories,
+  getProductsByCategory,
+  products as defaultProducts,
+  type CakeTaste,
+} from '@/lib/data'
 
 type SortKey = 'featured' | 'rating' | 'price-low' | 'price-high'
+
+function inferCakeTaste(product: any): CakeTaste {
+  if (product.taste) return product.taste
+  const text = `${product.name || product.title || ''} ${product.description || ''}`.toLowerCase()
+  if (text.includes('choc') || text.includes('truffle') || text.includes('fudge')) return 'Chocolaty'
+  if (text.includes('velvet') || text.includes('unicorn') || text.includes('cream cheese')) {
+    return 'Creamy & Velvet'
+  }
+  return 'Fruity & Classic'
+}
 
 export default function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = React.use(params)
   const category = categories.find((c) => c.slug === slug)
+  const isCakesPage = slug === 'cakes'
 
   const [items, setItems] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [sort, setSort] = useState<SortKey>('featured')
+  const [selectedTaste, setSelectedTaste] = useState<'all' | CakeTaste>('all')
 
   useEffect(() => {
+    setSelectedTaste('all')
     if (!category) {
       setLoading(false)
       return
@@ -52,11 +71,15 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
   }, [slug, category])
 
   const sortedItems = useMemo(() => {
-    if (sort === 'price-low') return [...items].sort((a, b) => a.price - b.price)
-    if (sort === 'price-high') return [...items].sort((a, b) => b.price - a.price)
-    if (sort === 'rating') return [...items].sort((a, b) => (b.rating || 0) - (a.rating || 0))
-    return items
-  }, [items, sort])
+    let list = items
+    if (isCakesPage && selectedTaste !== 'all') {
+      list = list.filter((p) => inferCakeTaste(p) === selectedTaste)
+    }
+    if (sort === 'price-low') return [...list].sort((a, b) => a.price - b.price)
+    if (sort === 'price-high') return [...list].sort((a, b) => b.price - a.price)
+    if (sort === 'rating') return [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    return list
+  }, [items, sort, isCakesPage, selectedTaste])
 
   if (!category) {
     return (
@@ -106,9 +129,74 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
           </select>
         </div>
 
+        {/* Cake Taste Divider Tabs */}
+        {isCakesPage && !loading && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedTaste('all')}
+              className={`rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                selectedTaste === 'all'
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-card text-foreground hover:border-primary'
+              }`}
+            >
+              All Tastes ({items.length})
+            </button>
+            {CAKE_TASTES.map((taste) => {
+              const count = items.filter((p) => inferCakeTaste(p) === taste.id).length
+              return (
+                <button
+                  key={taste.id}
+                  type="button"
+                  onClick={() => setSelectedTaste(taste.id)}
+                  className={`rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                    selectedTaste === taste.id
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-card text-foreground hover:border-primary'
+                  }`}
+                >
+                  {taste.label} ({count})
+                </button>
+              )
+            })}
+          </div>
+        )}
+
         {loading ? (
           <div className="py-20 text-center text-muted-foreground">
             <p>Loading {category.name}...</p>
+          </div>
+        ) : isCakesPage && selectedTaste === 'all' ? (
+          <div className="space-y-10">
+            {CAKE_TASTES.map((taste) => {
+              const groupItems = sortedItems.filter((p) => inferCakeTaste(p) === taste.id)
+              if (groupItems.length === 0) return null
+              return (
+                <section key={taste.id}>
+                  <div className="mb-4 flex items-end justify-between border-b border-border pb-2.5">
+                    <div>
+                      <h2 className="text-lg font-bold text-foreground sm:text-xl">
+                        {taste.label} Cakes
+                      </h2>
+                      <p className="text-xs text-muted-foreground sm:text-sm">{taste.subtitle}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTaste(taste.id)}
+                      className="text-xs font-semibold text-primary hover:underline sm:text-sm"
+                    >
+                      Only {taste.label}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    {groupItems.map((p, idx) => (
+                      <ProductCard key={`${p.id}-${idx}`} product={p} />
+                    ))}
+                  </div>
+                </section>
+              )
+            })}
           </div>
         ) : sortedItems.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

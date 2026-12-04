@@ -5,6 +5,22 @@ export type Category = {
   blurb: string
 }
 
+export type CakeTaste = 'Chocolaty' | 'Creamy & Velvet' | 'Fruity & Classic'
+
+export const CAKE_TASTES: { id: CakeTaste; label: string; subtitle: string }[] = [
+  { id: 'Chocolaty', label: 'Chocolaty', subtitle: 'Rich dark truffle, fudge & cocoa indulgence' },
+  {
+    id: 'Creamy & Velvet',
+    label: 'Creamy & Velvet',
+    subtitle: 'Red velvet, cream cheese & soft vanilla swirls',
+  },
+  {
+    id: 'Fruity & Classic',
+    label: 'Fruity & Classic',
+    subtitle: 'Fresh pineapple, butterscotch crunch & classic sponge',
+  },
+]
+
 export type Product = {
   id: string
   name: string
@@ -18,6 +34,8 @@ export type Product = {
   badge?: string
   description: string
   stock?: number
+  taste?: CakeTaste
+  flavors?: string[]
 }
 
 export const categories: Category[] = [
@@ -60,6 +78,8 @@ export const products: Product[] = [
     name: 'Belgian Dark Chocolate Truffle Cake (500g)',
     brand: 'Velnoxa Bakery',
     category: 'cakes',
+    taste: 'Chocolaty',
+    flavors: ['Dark Belgian Truffle', 'Choco-Chip Crunch', 'Hazelnut Choco'],
     price: 599,
     mrp: 749,
     rating: 4.9,
@@ -71,10 +91,29 @@ export const products: Product[] = [
       'Rich 54% dark Belgian chocolate ganache layered over soft cocoa sponge with hand-curled chocolate garnish. 100% eggless option available.',
   },
   {
+    id: 'cake-5',
+    name: 'Double Choco-Fudge Overload Cake (500g)',
+    brand: 'Velnoxa Bakery',
+    category: 'cakes',
+    taste: 'Chocolaty',
+    flavors: ['Double Choco Fudge', 'Molten Dark Choco', 'Oreo Chocolate'],
+    price: 629,
+    mrp: 799,
+    rating: 4.8,
+    reviews: 670,
+    image: '/products/cake-choco-fudge.svg',
+    badge: 'Choco Lover',
+    stock: 20,
+    description:
+      'Triple-layer moist chocolate sponge drenched in glossy fudge drip and choco chips for true chocolate fans.',
+  },
+  {
     id: 'cake-2',
     name: 'Royal Red Velvet Cream Cheese Cake (500g)',
     brand: 'Velnoxa Bakery',
     category: 'cakes',
+    taste: 'Creamy & Velvet',
+    flavors: ['Classic Cream Cheese', 'Strawberry Velvet', 'White Choco Velvet'],
     price: 649,
     mrp: 799,
     rating: 4.8,
@@ -86,10 +125,29 @@ export const products: Product[] = [
       'Velvety crimson sponge finished with smooth Madagascar vanilla cream cheese frosting — perfect for birthdays & anniversaries.',
   },
   {
+    id: 'cake-4',
+    name: 'Pastel Unicorn Theme Party Cake (1kg)',
+    brand: 'Velnoxa Studio',
+    category: 'cakes',
+    taste: 'Creamy & Velvet',
+    flavors: ['Vanilla Funfetti', 'Strawberry Cream', 'Belgian Chocolate'],
+    price: 1199,
+    mrp: 1499,
+    rating: 4.9,
+    reviews: 540,
+    image: '/products/cake-unicorn.svg',
+    badge: 'Kids Favorite',
+    stock: 12,
+    description:
+      'Hand-piped rainbow buttercream rosettes with golden horn & ears — crafted fresh for grand birthday celebrations.',
+  },
+  {
     id: 'cake-3',
     name: 'Fresh Pineapple Whipped Cream Cake (500g)',
     brand: 'Velnoxa Bakery',
     category: 'cakes',
+    taste: 'Fruity & Classic',
+    flavors: ['Fresh Pineapple', 'Mixed Fruit Cream', 'Classic Vanilla'],
     price: 499,
     mrp: 599,
     rating: 4.7,
@@ -100,19 +158,21 @@ export const products: Product[] = [
       'Light vanilla sponge soaked with tropical pineapple crush and topped with airy whipped cream & glazed cherries.',
   },
   {
-    id: 'cake-4',
-    name: 'Pastel Unicorn Theme Party Cake (1kg)',
-    brand: 'Velnoxa Studio',
+    id: 'cake-6',
+    name: 'Butterscotch Caramel Crunch Cake (500g)',
+    brand: 'Velnoxa Bakery',
     category: 'cakes',
-    price: 1199,
-    mrp: 1499,
-    rating: 4.9,
-    reviews: 540,
-    image: '/products/cake-unicorn.svg',
-    badge: 'Kids Favorite',
-    stock: 12,
+    taste: 'Fruity & Classic',
+    flavors: ['Butterscotch Praline', 'Salted Caramel', 'Almond Crunch'],
+    price: 529,
+    mrp: 649,
+    rating: 4.8,
+    reviews: 790,
+    image: '/products/cake-butterscotch.svg',
+    badge: 'Classic Hit',
+    stock: 24,
     description:
-      'Hand-piped rainbow buttercream rosettes with golden horn & ears — crafted fresh for grand birthday celebrations.',
+      'Soft caramel-infused sponge layered with whipped butterscotch cream and crunchy golden praline bits.',
   },
 
   // BISCUITS
